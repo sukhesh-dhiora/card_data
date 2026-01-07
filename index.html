@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Score Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <h2>Score Board</h2>
+    <button onclick="showCreate()">Create Card</button>
+    <button onclick="showRecords()">Records</button>
+    <button onclick="showWhatsApp()">Send WhatsApp</button>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="content">
+
+    <!-- CREATE CARD -->
+    <div id="createCard" class="page">
+      <div class="tabs">
+        <button class="active" onclick="openCard('blue')">Blue Card</button>
+        <button onclick="openCard('pink')">Pink Card</button>
+        <button onclick="openCard('yellow')">Yellow Card</button>
+
+      </div>
+
+      <div id="cardForm" class="card blue">
+        <form onsubmit="saveCard(event)">
+          <input placeholder="Name" required>
+          <input placeholder="Age" type="number" required>
+          <input placeholder="Aadhaar Number" required>
+          <input placeholder="Village" required>
+          <input placeholder="Phone Number" required>
+          <input placeholder="Card ID" required>
+
+          <select required>
+            <option>1 Month</option>
+            <option>3 Months</option>
+            <option>6 Months</option>
+            <option>1 Year</option>
+            <option>2 Years</option>
+            <option>3 Years</option>
+          </select>
+
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- RECORDS -->
+    <div id="records" class="page hidden">
+      <h2>Saved Records</h2>
+      <table id="recordsTable">
+        <thead>
+          <tr>
+            <th>Name</th><th>Age</th><th>Aadhaar</th><th>Village</th>
+            <th>Phone</th><th>Card ID</th><th>Duration</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div id="whatsapp" class="page hidden">
+      <h2>Send WhatsApp Message</h2>
+
+      <select>
+        <option>Select Recipient</option>
+        <option>All</option>
+        <option>Card Holders</option>
+      </select>
+
+      <textarea placeholder="Message Body"></textarea>
+      <input type="time">
+      <button>Send</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
